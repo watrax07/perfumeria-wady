@@ -79,7 +79,7 @@ CREATE TABLE pago (
 );
 
 -- usuario de la aplicación y permisos
-CREATE USER 'perfumeria_app'@'localhost' IDENTIFIED BY 'Cambiar_Esta_Clave_2026';
+CREATE USER 'perfumeria_app'@'localhost' IDENTIFIED BY 'papacitoguapo1';
 
 GRANT SELECT, EXECUTE ON perfumeria.* TO 'perfumeria_app'@'localhost';
 
