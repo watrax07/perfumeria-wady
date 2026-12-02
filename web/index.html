@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esencia Selecta</title>
+<style>
+  :root {
+    --fondo: #f7f3ee;
+    --superficie: #ffffff;
+    --superficie-2: #fbf8f4;
+    --borde: #e8e0d6;
+    --texto: #2a2230;
+    --texto-suave: #6e6475;
+    --acento: #6d3b5e;
+    --acento-fuerte: #552b48;
+    --acento-suave: #f3e9f0;
+    --oro: #b48a4f;
+    --oro-suave: #f6eedf;
+    --ok: #2f7a55;
+    --ok-suave: #e3f2ea;
+    --aviso: #a8691b;
+    --aviso-suave: #fbefdc;
+    --error: #b0383b;
+    --error-suave: #fbe6e6;
+    --info: #3b5f8f;
+    --info-suave: #e6eef8;
+    --sombra: 0 1px 2px rgba(42, 34, 48, .05), 0 8px 24px rgba(42, 34, 48, .06);
+    --radio: 14px;
+    --serif: "Cormorant Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #17131a;
+      --superficie: #211b25;
+      --superficie-2: #1c171f;
+      --borde: #352c3a;
+      --texto: #f0eaf2;
+      --texto-suave: #aa9fb0;
+      --acento: #c98fb6;
+      --acento-fuerte: #e0a9ce;
+      --acento-suave: #3a2636;
+      --oro: #d6b27a;
+      --oro-suave: #3a3021;
+      --ok: #6fc79b;
+      --ok-suave: #1f3529;
+      --aviso: #e2a95b;
+      --aviso-suave: #3b2e1c;
+      --error: #ef8a8c;
+      --error-suave: #3f2223;
+      --info: #8fb1e0;
+      --info-suave: #1f2a3a;
+      --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--fondo);
+    color: var(--texto);
+    font: 15px/1.5 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--acento); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+
+  /* ---------- Estructura ---------- */
+  .app { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+  .lateral {
+    position: sticky; top: 0; height: 100vh;
+    background: var(--superficie);
+    border-right: 1px solid var(--borde);
+    padding: 28px 18px;
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  .marca { display: flex; align-items: center; gap: 12px; padding: 0 8px; }
+  .marca-logo {
+    width: 42px; height: 42px; border-radius: 12px; flex: none;
+    display: grid; place-items: center;
+    background: linear-gradient(140deg, var(--acento), var(--oro));
+    color: #fff;
+  }
+  .marca h1 { font: 600 22px/1.05 var(--serif); margin: 0; letter-spacing: .2px; }
+  .marca small { color: var(--texto-suave); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+  nav { display: flex; flex-direction: column; gap: 4px; }
+  nav a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px; border-radius: 10px;
+    color: var(--texto-suave); text-decoration: none; font-weight: 500;
+    transition: background .15s, color .15s;
+  }
+  nav a svg { width: 19px; height: 19px; flex: none; }
+  nav a:hover { background: var(--superficie-2); color: var(--texto); }
+  nav a.activo { background: var(--acento-suave); color: var(--acento-fuerte); }
+  .lateral-pie { margin-top: auto; padding: 0 8px; color: var(--texto-suave); font-size: 12px; }
+  .lateral-pie .punto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 6px; }
+
+  main { padding: 36px 44px 64px; max-width: 1280px; width: 100%; min-width: 0; }
+
+  .encabezado { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+  .encabezado h2 { font: 600 34px/1.1 var(--serif); margin: 0; }
+  .encabezado p { margin: 6px 0 0; color: var(--texto-suave); }
+  .acciones { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* ---------- Componentes ---------- */
+  .panel {
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 22px;
+    min-width: 0;
+  }
+  .panel + .panel { margin-top: 20px; }
+  .panel h3 { font: 600 20px/1.2 var(--serif); margin: 0 0 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .panel h3 small { font: 400 13px var(--sans); color: var(--texto-suave); }
+
+  .rejilla { display: grid; gap: 20px; }
+  .rejilla.dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rejilla.venta { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+  .rejilla .panel + .panel { margin-top: 0; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .stat {
+    background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+    box-shadow: var(--sombra); padding: 18px 20px; position: relative; overflow: hidden;
+  }
+  .stat::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--acento); }
+  .stat.oro::before { background: var(--oro); }
+  .stat.ok::before { background: var(--ok); }
+  .stat.aviso::before { background: var(--aviso); }
+  .stat span { color: var(--texto-suave); font-size: 13px; }
+  .stat strong { display: block; font: 600 30px/1.2 var(--serif); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .stat small { color: var(--texto-suave); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 16px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--borde); background: var(--superficie); color: var(--texto);
+    font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap;
+    transition: transform .05s, background .15s, border-color .15s;
+  }
+  .btn:hover { border-color: var(--acento); }
+  .btn:active { transform: translateY(1px); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .btn.primario { background: var(--acento); border-color: var(--acento); color: #fff; }
+  .btn.primario:hover { background: var(--acento-fuerte); }
+  .btn.grande { padding: 13px 18px; font-size: 15px; width: 100%; }
+  .btn.mini { padding: 5px 10px; font-size: 13px; border-radius: 8px; }
+  .btn.peligro { color: var(--error); }
+  .btn.peligro:hover { border-color: var(--error); }
+  @media (prefers-color-scheme: dark) { .btn.primario { color: #1b141d; } }
+
+  .tabla-envoltura { overflow-x: auto; margin: 0 -22px; padding: 0 22px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th {
+    text-align: left; font-weight: 600; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--texto-suave); padding: 10px 12px; border-bottom: 1px solid var(--borde); white-space: nowrap;
+  }
+  td { padding: 12px; border-bottom: 1px solid var(--borde); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { transition: background .12s; }
+  tbody tr:hover { background: var(--superficie-2); }
+  tr.clic { cursor: pointer; }
+  .nowrap { white-space: nowrap; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fuerte { font-weight: 600; }
+  .suave { color: var(--texto-suave); }
+  td .acciones { justify-content: flex-end; flex-wrap: nowrap; }
+
+  .insignia {
+    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; white-space: nowrap; background: var(--superficie-2); color: var(--texto-suave);
+  }
+  .insignia::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .insignia.ok { background: var(--ok-suave); color: var(--ok); }
+  .insignia.aviso { background: var(--aviso-suave); color: var(--aviso); }
+  .insignia.info { background: var(--info-suave); color: var(--info); }
+  .insignia.error { background: var(--error-suave); color: var(--error); }
+
+  .vacio { text-align: center; color: var(--texto-suave); padding: 28px 12px; }
+  .vacio.error { color: var(--error); }
+  .cargando { color: var(--texto-suave); padding: 40px 0; }
+
+  /* Pestañas */
+  .pestanas { display: inline-flex; background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 4px; gap: 4px; margin-bottom: 20px; }
+  .pestanas a { padding: 7px 16px; border-radius: 9px; text-decoration: none; color: var(--texto-suave); font-weight: 600; font-size: 14px; }
+  .pestanas a.activo { background: var(--acento-suave); color: var(--acento-fuerte); }
+
+  /* Formularios */
+  .campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .campo > span { font-size: 13px; font-weight: 600; color: var(--texto-suave); }
+  .campo small { color: var(--texto-suave); font-size: 12px; }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--borde); background: var(--superficie-2);
+    outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--acento); box-shadow: 0 0 0 3px var(--acento-suave); }
+  .filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; align-items: end; }
+  .formulario { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .formulario .completo { grid-column: 1 / -1; }
+  .linea { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+  .linea .campo { flex: 1 1 160px; }
+  .buscador { position: relative; margin-bottom: 16px; }
+  .buscador input { padding-left: 38px; }
+  .buscador svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--texto-suave); }
+
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips label { flex: 1 1 0; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span {
+    display: block; text-align: center; padding: 9px 10px; border-radius: 10px; cursor: pointer;
+    border: 1px solid var(--borde); background: var(--superficie-2); font-weight: 600; font-size: 13px;
+  }
+  .chips input:checked + span { border-color: var(--acento); background: var(--acento-suave); color: var(--acento-fuerte); }
+  .chips input:focus-visible + span { box-shadow: 0 0 0 3px var(--acento-suave); }
+
+  /* Resumen de venta */
+  .resumen dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0 0 18px; }
+  .resumen dt { color: var(--texto-suave); font-size: 13px; }
+  .resumen dd { margin: 0; text-align: right; font-weight: 600; }
+  .total-grande { border-top: 1px dashed var(--borde); padding-top: 16px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: baseline; }
+  .total-grande strong { font: 600 34px/1 var(--serif); color: var(--acento-fuerte); font-variant-numeric: tabular-nums; }
+  .nota { font-size: 13px; color: var(--texto-suave); margin: 10px 0 0; }
+  .aviso-caja { border-radius: 10px; padding: 12px 14px; font-size: 14px; background: var(--ok-suave); color: var(--ok); font-weight: 600; }
+
+  /* Barras de informes */
+  .barras { display: flex; flex-direction: column; gap: 12px; }
+  .barra-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; font-size: 14px; }
+  .barra-fila .valor { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .barra { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: var(--superficie-2); overflow: hidden; }
+  .barra i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--acento), var(--oro)); }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  /* Modal */
+  dialog {
+    border: 1px solid var(--borde); border-radius: 18px; padding: 0; width: min(560px, calc(100vw - 32px));
+    background: var(--superficie); color: var(--texto); box-shadow: 0 24px 60px rgba(0, 0, 0, .25);
+  }
+  dialog.ancho { width: min(820px, calc(100vw - 32px)); }
+  dialog::backdrop { background: rgba(23, 16, 26, .45); backdrop-filter: blur(3px); }
+  dialog form { padding: 26px; }
+  dialog h3 { font: 600 24px/1.2 var(--serif); margin: 0 0 18px; }
+  .modal-pie { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+  .modal-error { color: var(--error); background: var(--error-suave); border-radius: 10px; padding: 10px 12px; margin-top: 16px; font-size: 14px; }
+  .modal-error:empty { display: none; }
+
+  /* Avisos flotantes */
+  .avisos { position: fixed; right: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 50; max-width: calc(100vw - 40px); }
+  .notif {
+    background: var(--texto); color: var(--fondo); padding: 12px 16px; border-radius: 12px; box-shadow: var(--sombra);
+    font-size: 14px; max-width: 420px; animation: entrar .2s ease-out; border-left: 4px solid var(--ok);
+  }
+  .notif.error { border-left-color: var(--error); }
+  @keyframes entrar { from { opacity: 0; transform: translateY(8px); } }
+
+  /* ---------- Pantallas chicas ---------- */
+  @media (max-width: 1180px) {
+    .rejilla.venta, .rejilla.dos { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 800px) {
+    .app { grid-template-columns: 1fr; }
+    .lateral { position: sticky; z-index: 10; height: auto; flex-direction: row; align-items: center; padding: 10px 16px; gap: 12px; overflow-x: auto; }
+    .marca h1, .marca small, .lateral-pie { display: none; }
+    .marca-logo { width: 36px; height: 36px; }
+    nav { flex-direction: row; }
+    nav a { padding: 8px 10px; }
+    nav a span { display: none; }
+    main { padding: 22px 16px 48px; }
+    .encabezado h2 { font-size: 28px; }
+    .formulario { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="lateral">
+    <div class="marca">
+      <div class="marca-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3h-4z"/><path d="M9 5h6v2.5"/><path d="M9 7.5V5"/><rect x="5" y="8" width="14" height="14" rx="3"/><path d="M9 14h6"/></svg>
+      </div>
+      <div>
+        <h1>Amerike Boutique  </h1>
+        <small>Perfumería</small>
+      </div>
+    </div>
+    <nav id="nav">
+      <a href="#inicio" data-pagina="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Inicio</span></a>
+      <a href="#catalogo" data-pagina="catalogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4v3h-4z"/><rect x="6" y="6" width="12" height="15" rx="3"/></svg><span>Catálogo</span></a>
+      <a href="#clientes" data-pagina="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Clientes</span></a>
+      <a href="#mercancia" data-pagina="mercancia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg><span>Mercancía</span></a>
+      <a href="#ventas" data-pagina="ventas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.5 13h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Ventas</span></a>
+      <a href="#pagos" data-pagina="pagos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg><span>Pagos</span></a>
+      <a href="#informes" data-pagina="informes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span>Informes</span></a>
+    </nav>
+    <div class="lateral-pie"><span class="punto"></span>Conectado como usuario de la aplicación</div>
+  </aside>
+
+  <main id="contenido"></main>
+</div>
+
+<dialog id="modal">
+  <form id="modal-form" method="dialog" novalidate>
+    <h3 id="modal-titulo"></h3>
+    <div id="modal-cuerpo"></div>
+    <div id="modal-error" class="modal-error"></div>
+    <div class="modal-pie">
+      <button type="button" class="btn" id="modal-cancelar">Cancelar</button>
+      <button type="submit" class="btn primario" id="modal-ok">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="avisos" id="avisos"></div>
+
+<script>
+// utilidades
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+// escapa el texto para que no se meta html
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const formatoDinero = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+const dinero = v => formatoDinero.format(Number(v || 0));
+const hoy = () => new Date().toLocaleDateString('sv-SE');
+const haceDias = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toLocaleDateString('sv-SE'); };
+const inicioMes = () => { const d = new Date(); d.setDate(1); return d.toLocaleDateString('sv-SE'); };
+const fechaCorta = f => {
+  if (!f) return '';
+  // se le pone hora para que no la tome como UTC
+  const d = new Date(f.length === 10 ? `${f}T00:00:00` : f.replace(' ', 'T'));
+  if (isNaN(d)) return f;
+  return d.toLocaleString('es-MX', { day: '2-digit', month: 'short', year: 'numeric', hour: f.length > 10 ? '2-digit' : undefined, minute: f.length > 10 ? '2-digit' : undefined });
+};
+
+// espera a que dejen de escribir
+function debounce(fn, ms = 250) {
+  let t;
+  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+}
+
+// petición al servidor
+async function api(metodo, url, cuerpo) {
+  const op = { method: metodo, headers: {} };
+  if (cuerpo !== undefined) {
+    op.headers['Content-Type'] = 'application/json';
+    op.body = JSON.stringify(cuerpo);
+  }
+  let r;
+  try {
+    r = await fetch(url, op);
+  } catch {
+    throw new Error('No hay comunicación con el programa. ¿Sigue abierto en la consola?');
+  }
+  const datos = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(datos.error || 'No se pudo completar la operación');
+  return datos;
+}
+
+// mensaje flotante
+function avisar(mensaje, tipo = 'ok') {
+  const el = document.createElement('div');
+  el.className = `notif ${tipo}`;
+  el.textContent = mensaje;
+  $('#avisos').append(el);
+  setTimeout(() => el.remove(), tipo === 'error' ? 6000 : 3500);
+}
+
+const ICONO_BUSCAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+
+// etiqueta de color según el estado
+function insignia(estado) {
+  const tipos = {
+    'Activo': 'ok', 'Activa': 'ok', 'Inactivo': '', 'Inactiva': '',
+    'EN CAPTURA': 'info', 'CONFIRMADA': 'aviso', 'PAGADA': 'ok',
+    'Pagada': 'ok', 'Pendiente de cobro': 'aviso', 'En captura': 'info'
+  };
+  const textos = { 'EN CAPTURA': 'En captura', 'CONFIRMADA': 'Confirmada', 'PAGADA': 'Pagada' };
+  return `<span class="insignia ${tipos[estado] ?? ''}">${esc(textos[estado] || estado)}</span>`;
+}
+
+// título de la página
+function encabezado(titulo, subtitulo = '', botones = '') {
+  return `<div class="encabezado"><div><h2>${esc(titulo)}</h2>${subtitulo ? `<p>${esc(subtitulo)}</p>` : ''}</div>
+    <div class="acciones">${botones}</div></div>`;
+}
+
+// arma una tabla con las columnas y filas
+function tabla(columnas, filas, { vacio = 'Sin resultados', fila = () => '' } = {}) {
+  if (!filas || filas.length === 0) return `<div class="vacio">${esc(vacio)}</div>`;
+  const cab = columnas.map(c => `<th class="${c.cls || ''}">${esc(c.t)}</th>`).join('');
+  const cuerpo = filas.map(r => `<tr ${fila(r)}>${columnas.map(c =>
+    `<td class="${c.cls || ''}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('');
+  return `<div class="tabla-envoltura"><table><thead><tr>${cab}</tr></thead><tbody>${cuerpo}</tbody></table></div>`;
+}
+
+// barras de los informes
+function barras(filas, etiqueta, valor, formato = v => v) {
+  if (!filas.length) return '<div class="vacio">Sin datos en este periodo</div>';
+  const max = Math.max(...filas.map(f => Number(f[valor]) || 0), 1);
+  return `<div class="barras">${filas.map(f => `
+    <div class="barra-fila"><span>${esc(f[etiqueta])}</span><span class="valor">${esc(formato(f[valor]))}</span>
+      <div class="barra"><i style="width:${(Number(f[valor]) / max * 100).toFixed(1)}%"></i></div></div>`).join('')}</div>`;
+}
+
+// tarjeta con un número
+function stat(titulo, valor, detalle = '', tipo = '') {
+  return `<div class="stat ${tipo}"><span>${esc(titulo)}</span><strong>${esc(valor)}</strong>${detalle ? `<small>${esc(detalle)}</small>` : ''}</div>`;
+}
+
+// botón con data-accion
+function boton(texto, accion, datos = {}, clase = '') {
+  const attrs = Object.entries(datos).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ');
+  return `<button type="button" class="btn ${clase}" data-accion="${accion}" ${attrs}>${esc(texto)}</button>`;
+}
+
+// ventana modal
+function campoHTML(c) {
+  const id = `f_${c.name}`;
+  let control;
+  if (c.type === 'select') {
+    control = `<select id="${id}" name="${c.name}">${c.options.map(o =>
+      `<option value="${esc(o.value)}" ${String(o.value) === String(c.value ?? '') ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+  } else if (c.type === 'chips') {
+    control = `<div class="chips">${c.options.map((o, i) => `<label><input type="radio" name="${c.name}" value="${esc(o.value)}"
+      ${String(o.value) === String(c.value ?? '') || (c.value == null && i === 0) ? 'checked' : ''}><span>${esc(o.label)}</span></label>`).join('')}</div>`;
+  } else {
+    control = `<input id="${id}" name="${c.name}" type="${c.type || 'text'}" value="${esc(c.value ?? '')}"
+      ${c.step ? `step="${c.step}"` : ''} ${c.placeholder ? `placeholder="${esc(c.placeholder)}"` : ''} autocomplete="off">`;
+  }
+  // los chips van en un div porque ya traen label
+  const tag = c.type === 'chips' ? 'div' : 'label';
+  return `<${tag} class="campo ${c.completo ? 'completo' : ''}"><span>${esc(c.label)}${c.obligatorio ? ' *' : ''}</span>${control}
+    ${c.ayuda ? `<small>${esc(c.ayuda)}</small>` : ''}</${tag}>`;
+}
+
+// abre la ventana con el formulario
+function formulario({ titulo, campos = [], html = '', boton = 'Guardar', enviar, ancho = false }) {
+  const dlg = $('#modal');
+  dlg.classList.toggle('ancho', ancho);
+  $('#modal-titulo').textContent = titulo;
+  $('#modal-cuerpo').innerHTML = html + (campos.length ? `<div class="formulario">${campos.map(campoHTML).join('')}</div>` : '');
+  $('#modal-error').textContent = '';
+  const ok = $('#modal-ok');
+  ok.textContent = boton;
+  ok.hidden = !enviar;
+  $('#modal-cancelar').textContent = enviar ? 'Cancelar' : 'Cerrar';
+  const form = $('#modal-form');
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    if (!enviar) return dlg.close();
+    ok.disabled = true;
+    $('#modal-error').textContent = '';
+    try {
+      await enviar(Object.fromEntries(new FormData(form)));
+      dlg.close();
+    } catch (e) {
+      $('#modal-error').textContent = e.message;
+    } finally {
+      ok.disabled = false;
+    }
+  };
+  dlg.showModal();
+  const primero = $('input, select', form);
+  if (primero) primero.focus();
+}
+$('#modal-cancelar').onclick = () => $('#modal').close();
+
+// navegación
+let acciones = {};
+const paginas = {};
+const contenido = html => { $('#contenido').innerHTML = html; };
+
+// clics en botones con data-accion
+$('#contenido').addEventListener('click', ev => {
+  const el = ev.target.closest('[data-accion]');
+  if (!el || !acciones[el.dataset.accion]) return;
+  ev.preventDefault();
+  Promise.resolve(acciones[el.dataset.accion](el.dataset, el)).catch(e => avisar(e.message, 'error'));
+});
+
+// carga la página según el #
+async function navegar() {
+  const [nombre, param] = location.hash.slice(1).split('/');
+  const pagina = paginas[nombre] ? nombre : 'inicio';
+  const seccion = pagina === 'venta' ? 'ventas' : pagina;
+  $$('#nav a').forEach(a => a.classList.toggle('activo', a.dataset.pagina === seccion));
+  acciones = {};
+  contenido('<div class="cargando">Cargando…</div>');
+  try {
+    await paginas[pagina](param);
+  } catch (e) {
+    contenido(`<div class="panel vacio error">${esc(e.message)}</div>`);
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', navegar);
+const recargar = () => navegar();
+
+// inicio
+paginas.inicio = async () => {
+  const r = await api('GET', '/api/resumen');
+  const fechaLarga = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  contenido(`
+    ${encabezado('Bienvenida', fechaLarga.charAt(0).toUpperCase() + fechaLarga.slice(1),
+      `<a class="btn" href="#mercancia">Registrar entrada</a>${boton('+ Nueva venta', 'nuevaVenta', {}, 'primario')}`)}
+    <div class="stats">
+      ${stat('Ingresos de hoy', dinero(r.ingresosHoy), 'Pagos registrados hoy', 'ok')}
+      ${stat('Ventas confirmadas hoy', r.ventasHoy, '', 'oro')}
+      ${stat('Pendientes de cobro', r.pendientes.n, dinero(r.pendientes.total), 'aviso')}
+      ${stat('Ventas en captura', r.enCaptura, 'Sin confirmar')}
+    </div>
+    <div class="rejilla dos">
+      <section class="panel">
+        <h3>Existencias bajas <small>3 unidades o menos</small></h3>
+        ${tabla([
+          { t: 'Producto', k: 'producto' },
+          { t: 'Presentación', k: 'presentacion' },
+          { t: 'Existencia', cls: 'num', f: x => `<span class="insignia ${x.existencia == 0 ? 'error' : 'aviso'}">${esc(x.existencia)}</span>` }
+        ], r.bajas, { vacio: 'Todo el inventario está en buen nivel' })}
+      </section>
+      <section class="panel">
+        <h3>Más vendidos <small>Últimos 30 días</small></h3>
+        ${barras(r.top, 'producto', 'unidades', v => `${v} u.`)}
+      </section>
+    </div>`);
+  acciones.nuevaVenta = nuevaVenta;
+};
+
+// catálogo
+paginas.catalogo = async (pestana = 'productos') => {
+  const esCat = pestana === 'categorias';
+  contenido(`
+    ${encabezado('Catálogo', 'Cada presentación es un producto con su propio precio y existencia',
+      esCat ? boton('+ Nueva categoría', 'nuevaCategoria', {}, 'primario') : boton('+ Nuevo producto', 'nuevoProducto', {}, 'primario'))}
+    <div class="pestanas">
+      <a href="#catalogo/productos" class="${esCat ? '' : 'activo'}">Productos</a>
+      <a href="#catalogo/categorias" class="${esCat ? 'activo' : ''}">Categorías</a>
+    </div>
+    <section class="panel">
+      ${esCat ? '' : `<div class="buscador">${ICONO_BUSCAR}<input id="buscar" placeholder="Buscar por marca, nombre, categoría o presentación"></div>`}
+      <div id="resultados"><div class="cargando">Cargando…</div></div>
+    </section>`);
+
+  if (esCat) {
+    const cats = await api('GET', '/api/categorias');
+    $('#resultados').innerHTML = tabla([
+      { t: 'Id', k: 'id_categoria', cls: 'suave' },
+      { t: 'Nombre', k: 'nombre', cls: 'fuerte' },
+      { t: 'Estado', f: c => insignia(c.estado) },
+      { t: '', cls: 'num', f: c => `<div class="acciones">${boton('Editar', 'editarCategoria', { id: c.id_categoria, nombre: c.nombre }, 'mini')}
+        ${c.estado === 'Activa'
+          ? boton('Desactivar', 'estadoCategoria', { id: c.id_categoria, activo: 0 }, 'mini peligro')
+          : boton('Activar', 'estadoCategoria', { id: c.id_categoria, activo: 1 }, 'mini')}</div>` }
+    ], cats, { vacio: 'No hay categorías' });
+  } else {
+    const cargar = async () => {
+      const q = $('#buscar').value;
+      const prods = await api('GET', `/api/productos?q=${encodeURIComponent(q)}`);
+      $('#resultados').innerHTML = tabla([
+        { t: 'Marca', k: 'marca', cls: 'fuerte' },
+        { t: 'Nombre', k: 'nombre' },
+        { t: 'Presentación', k: 'presentacion' },
+        { t: 'Categoría', k: 'categoria', cls: 'suave' },
+        { t: 'Familia', f: p => esc(p.familia || '—'), cls: 'suave' },
+        { t: 'Género', f: p => esc(p.genero || '—'), cls: 'suave' },
+        { t: 'Precio', f: p => dinero(p.precio), cls: 'num fuerte' },
+        { t: 'Existencia', k: 'existencia', cls: 'num' },
+        { t: 'Estado', f: p => insignia(p.estado) },
+        { t: '', cls: 'num', f: p => `<div class="acciones">${boton('Editar', 'editarProducto', { id: p.id_producto }, 'mini')}
+          ${p.estado === 'Activo'
+            ? boton('Desactivar', 'estadoProducto', { id: p.id_producto, activo: 0 }, 'mini peligro')
+            : boton('Activar', 'estadoProducto', { id: p.id_producto, activo: 1 }, 'mini')}</div>` }
+      ], prods, { vacio: q ? 'Ningún producto coincide con la búsqueda' : 'No hay productos' });
+    };
+    $('#buscar').addEventListener('input', debounce(() => cargar().catch(e => avisar(e.message, 'error'))));
+    await cargar();
+  }
+
+  acciones.nuevaCategoria = () => formulario({
+    titulo: 'Nueva categoría',
+    campos: [{ name: 'nombre', label: 'Nombre', obligatorio: true, completo: true }],
+    enviar: async d => { await api('POST', '/api/categorias', d); avisar('Categoría registrada'); recargar(); }
+  });
+  acciones.editarCategoria = ({ id, nombre }) => formulario({
+    titulo: 'Modificar categoría',
+    campos: [{ name: 'nombre', label: 'Nombre', value: nombre, obligatorio: true, completo: true }],
+    enviar: async d => { await api('PUT', `/api/categorias/${id}`, d); avisar('Categoría actualizada'); recargar(); }
+  });
+  acciones.estadoCategoria = async ({ id, activo }) => {
+    await api('POST', `/api/categorias/${id}/estado`, { activo: activo === '1' });
+    avisar(activo === '1' ? 'Categoría activada' : 'Categoría desactivada');
+    recargar();
+  };
+  acciones.nuevoProducto = () => formularioProducto();
+  acciones.editarProducto = async ({ id }) => formularioProducto(await api('GET', `/api/productos/${id}`));
+  acciones.estadoProducto = async ({ id, activo }) => {
+    await api('POST', `/api/productos/${id}/estado`, { activo: activo === '1' });
+    avisar(activo === '1' ? 'Producto activado' : 'Producto desactivado');
+    recargar();
+  };
+};
+
+// formulario de producto (nuevo o editar)
+async function formularioProducto(actual = null) {
+  const cats = (await api('GET', '/api/categorias')).filter(c => c.estado === 'Activa');
+  formulario({
+    titulo: actual ? 'Modificar producto' : 'Nuevo producto',
+    campos: [
+      { name: 'marca', label: 'Marca', value: actual?.marca, obligatorio: true },
+      { name: 'nombre', label: 'Nombre o línea', value: actual?.nombre, obligatorio: true },
+      { name: 'presentacion', label: 'Presentación', value: actual?.presentacion, placeholder: 'ej. 100 ml', obligatorio: true },
+      { name: 'id_categoria', label: 'Categoría', type: 'select', value: actual?.id_categoria, obligatorio: true,
+        options: [{ value: '', label: 'Elige una categoría' }, ...cats.map(c => ({ value: c.id_categoria, label: c.nombre }))] },
+      { name: 'precio', label: 'Precio', type: 'number', step: '0.01', value: actual?.precio, obligatorio: true },
+      { name: 'familia', label: 'Familia aromática', value: actual?.familia, placeholder: 'Opcional' },
+      { name: 'genero', label: 'Dirigido a', type: 'select', value: actual?.genero ?? '', completo: true,
+        options: [{ value: '', label: 'Sin especificar' }, { value: 'Dama', label: 'Dama' },
+                  { value: 'Caballero', label: 'Caballero' }, { value: 'Unisex', label: 'Unisex' }] }
+    ],
+    enviar: async d => {
+      if (actual) await api('PUT', `/api/productos/${actual.id_producto}`, d);
+      else await api('POST', '/api/productos', d);
+      avisar(actual ? 'Producto actualizado' : 'Producto registrado');
+      recargar();
+    }
+  });
+}
+
+// clientes
+paginas.clientes = async () => {
+  contenido(`
+    ${encabezado('Clientes', 'Registro opcional para quienes desean identificarse', boton('+ Nuevo cliente', 'nuevoCliente', {}, 'primario'))}
+    <section class="panel">
+      <div class="buscador">${ICONO_BUSCAR}<input id="buscar" placeholder="Buscar por nombre"></div>
+      <div id="resultados"><div class="cargando">Cargando…</div></div>
+    </section>`);
+
+  const cargar = async () => {
+    const q = $('#buscar').value;
+    const filas = await api('GET', `/api/clientes?q=${encodeURIComponent(q)}`);
+    $('#resultados').innerHTML = tabla([
+      { t: 'Id', k: 'id_cliente', cls: 'suave' },
+      { t: 'Nombre', k: 'nombre', cls: 'fuerte' },
+      { t: 'Teléfono', f: c => esc(c.telefono || '—') },
+      { t: 'Correo', f: c => esc(c.correo || '—') },
+      { t: '', cls: 'num', f: c => `<div class="acciones">${boton('Historial', 'historial', { id: c.id_cliente, nombre: c.nombre }, 'mini')}
+        ${boton('Editar', 'editarCliente', { id: c.id_cliente, nombre: c.nombre, telefono: c.telefono ?? '', correo: c.correo ?? '' }, 'mini')}</div>` }
+    ], filas, { vacio: 'No hay clientes' });
+  };
+  $('#buscar').addEventListener('input', debounce(() => cargar().catch(e => avisar(e.message, 'error'))));
+  await cargar();
+
+  const campos = (c = {}) => [
+    { name: 'nombre', label: 'Nombre', value: c.nombre, obligatorio: true, completo: true },
+    { name: 'telefono', label: 'Teléfono', value: c.telefono, placeholder: 'Opcional' },
+    { name: 'correo', label: 'Correo', type: 'email', value: c.correo, placeholder: 'Opcional' }
+  ];
+  acciones.nuevoCliente = () => formulario({
+    titulo: 'Nuevo cliente', campos: campos(),
+    enviar: async d => { await api('POST', '/api/clientes', d); avisar('Cliente registrado'); recargar(); }
+  });
+  acciones.editarCliente = c => formulario({
+    titulo: 'Modificar cliente', campos: campos(c),
+    enviar: async d => { await api('PUT', `/api/clientes/${c.id}`, d); avisar('Cliente actualizado'); recargar(); }
+  });
+  acciones.historial = async ({ id, nombre }) => {
+    const ventas = await api('GET', `/api/clientes/${id}/ventas`);
+    formulario({
+      titulo: `Historial de ${nombre}`, ancho: true,
+      html: tabla([
+        { t: 'Folio', f: v => `<a href="#venta/${esc(v.folio)}" onclick="document.getElementById('modal').close()">${esc(v.folio)}</a>`, cls: 'fuerte' },
+        { t: 'Fecha', f: v => esc(fechaCorta(v.fecha)), cls: 'nowrap' },
+        { t: 'Estado', f: v => insignia(v.estado) },
+        { t: 'Total', f: v => dinero(v.total), cls: 'num fuerte' }
+      ], ventas, { vacio: 'Este cliente todavía no tiene compras' })
+    });
+  };
+};
+
+// mercancía
+paginas.mercancia = async () => {
+  const [exist, entradas] = await Promise.all([api('GET', '/api/existencias'), api('GET', '/api/entradas')]);
+  contenido(`
+    ${encabezado('Mercancía y existencias', 'Cada entrada aumenta la existencia automáticamente (trigger)',
+      boton('+ Registrar entrada', 'nuevaEntrada', {}, 'primario'))}
+    <div class="rejilla dos">
+      <section class="panel">
+        <h3>Existencias actuales <small>${exist.length} presentaciones</small></h3>
+        <div class="buscador">${ICONO_BUSCAR}<input id="filtroExist" placeholder="Filtrar"></div>
+        <div id="tablaExist"></div>
+      </section>
+      <section class="panel">
+        <h3>Historial de entradas</h3>
+        ${tabla([
+          { t: 'Fecha', f: e => esc(fechaCorta(e.fecha)), cls: 'suave nowrap' },
+          { t: 'Producto', k: 'producto', cls: 'fuerte' },
+          { t: 'Cantidad', f: e => `+${esc(e.cantidad)}`, cls: 'num' },
+          { t: 'Nota', f: e => esc(e.nota || '—'), cls: 'suave' }
+        ], entradas, { vacio: 'Todavía no hay entradas' })}
+      </section>
+    </div>`);
+
+  const pintar = () => {
+    const f = $('#filtroExist').value.toLowerCase();
+    $('#tablaExist').innerHTML = tabla([
+      { t: 'Producto', k: 'producto', cls: 'fuerte' },
+      { t: 'Presentación', k: 'presentacion' },
+      { t: 'Existencia', cls: 'num', f: x => x.existencia <= 3
+          ? `<span class="insignia ${x.existencia == 0 ? 'error' : 'aviso'}">${esc(x.existencia)}</span>` : esc(x.existencia) },
+      { t: 'Estado', f: x => insignia(x.estado) }
+    ], exist.filter(x => `${x.producto} ${x.presentacion}`.toLowerCase().includes(f)));
+  };
+  $('#filtroExist').addEventListener('input', pintar);
+  pintar();
+
+  acciones.nuevaEntrada = async () => {
+    const prods = await api('GET', '/api/productos?activos=1');
+    formulario({
+      titulo: 'Registrar entrada de mercancía',
+      campos: [
+        { name: 'id_producto', label: 'Producto', type: 'select', obligatorio: true, completo: true,
+          options: [{ value: '', label: 'Elige un producto' },
+            ...prods.map(p => ({ value: p.id_producto, label: `${p.marca} ${p.nombre} · ${p.presentacion} (hay ${p.existencia})` }))] },
+        { name: 'cantidad', label: 'Cantidad recibida', type: 'number', step: '1', obligatorio: true },
+        { name: 'nota', label: 'Nota', placeholder: 'Opcional, ej. pedido 123' }
+      ],
+      boton: 'Registrar',
+      enviar: async d => {
+        const r = await api('POST', '/api/entradas', d);
+        avisar(`Entrada registrada. ${r.producto} ${r.presentacion}: ahora hay ${r.existencia}`);
+        recargar();
+      }
+    });
+  };
+};
+
+// ventas
+async function nuevaVenta() {
+  const clientes = await api('GET', '/api/clientes');
+  formulario({
+    titulo: 'Nueva venta',
+    campos: [{ name: 'id_cliente', label: 'Cliente', type: 'select', completo: true,
+      ayuda: 'El registro de cliente es opcional',
+      options: [{ value: '', label: 'Venta de mostrador (sin cliente)' },
+        ...clientes.map(c => ({ value: c.id_cliente, label: c.nombre }))] }],
+    boton: 'Crear venta',
+    enviar: async d => {
+      const r = await api('POST', '/api/ventas', d);
+      avisar(`Venta ${r.folio} creada`);
+      location.hash = `#venta/${r.folio}`;
+    }
+  });
+}
+
+paginas.ventas = async () => {
+  contenido(`
+    ${encabezado('Ventas', 'Busca por fecha, estado, folio o cliente', boton('+ Nueva venta', 'nuevaVenta', {}, 'primario'))}
+    <section class="panel">
+      <div class="filtros">
+        <label class="campo"><span>Fecha</span><input type="date" id="fFecha"></label>
+        <label class="campo"><span>Estado</span><select id="fEstado">
+          <option value="">Todos</option><option value="EN CAPTURA">En captura</option>
+          <option value="CONFIRMADA">Confirmada</option><option value="PAGADA">Pagada</option></select></label>
+        <label class="campo"><span>Folio</span><input type="number" id="fFolio" placeholder="Ej. 12"></label>
+        <label class="campo"><span>Cliente</span><input id="fCliente" placeholder="Nombre"></label>
+        <button class="btn" type="button" data-accion="limpiar">Limpiar filtros</button>
+      </div>
+    </section>
+    <section class="panel" id="resultados"><div class="cargando">Cargando…</div></section>`);
+
+  const cargar = async () => {
+    const p = new URLSearchParams();
+    const val = { fecha: $('#fFecha').value, estado: $('#fEstado').value, folio: $('#fFolio').value, cliente: $('#fCliente').value };
+    Object.entries(val).forEach(([k, v]) => v && p.set(k, v));
+    const filas = await api('GET', `/api/ventas?${p}`);
+    $('#resultados').innerHTML = tabla([
+      { t: 'Folio', k: 'folio', cls: 'fuerte' },
+      { t: 'Fecha', f: v => esc(fechaCorta(v.fecha)), cls: 'nowrap' },
+      { t: 'Cliente', k: 'cliente' },
+      { t: 'Estado', f: v => insignia(v.estado) },
+      { t: 'Cobro', f: v => esc(v.cobro), cls: 'suave' },
+      { t: 'Total', f: v => dinero(v.total), cls: 'num fuerte' }
+    ], filas, { vacio: 'No hay ventas con esos filtros', fila: v => `class="clic" data-accion="abrir" data-id="${esc(v.folio)}"` });
+  };
+  const recargarLista = debounce(() => cargar().catch(e => avisar(e.message, 'error')));
+  ['#fFecha', '#fEstado', '#fFolio', '#fCliente'].forEach(s => $(s).addEventListener('input', recargarLista));
+  await cargar();
+
+  acciones.nuevaVenta = nuevaVenta;
+  acciones.abrir = ({ id }) => { location.hash = `#venta/${id}`; };
+  acciones.limpiar = () => { ['#fFecha', '#fEstado', '#fFolio', '#fCliente'].forEach(s => { $(s).value = ''; }); recargarLista(); };
+};
+
+// detalle de una venta
+paginas.venta = async folio => {
+  const { venta, detalle } = await api('GET', `/api/ventas/${encodeURIComponent(folio)}`);
+  const enCaptura = venta.estado === 'EN CAPTURA';
+  const productos = enCaptura ? await api('GET', '/api/productos?activos=1') : [];
+
+  const columnas = [
+    { t: 'Producto', k: 'producto', cls: 'fuerte' },
+    { t: 'Cantidad', k: 'cantidad', cls: 'num' },
+    { t: 'Precio', f: d => dinero(d.precio_unitario), cls: 'num' },
+    { t: 'Importe', f: d => dinero(d.importe), cls: 'num fuerte' }
+  ];
+  if (enCaptura) columnas.push({ t: '', cls: 'num', f: d => boton('Quitar', 'quitar', { id: d.id_producto }, 'mini peligro') });
+
+  let lateral = '';
+  if (enCaptura) {
+    lateral = `${boton('Confirmar venta', 'confirmar', {}, 'primario grande')}
+      <p class="nota">Al confirmar se revisan las existencias de todos los productos y se descuentan. Si alguno no alcanza, no se descuenta nada.</p>`;
+  } else if (venta.estado === 'CONFIRMADA') {
+    lateral = `<form id="formPago">
+      <div class="formulario">
+        ${campoHTML({ name: 'importe', label: 'Importe recibido', type: 'number', step: '0.01', value: venta.total, completo: true, ayuda: 'Debe ser igual al total de la venta' })}
+        ${campoHTML({ name: 'metodo', label: 'Método de pago', type: 'chips', completo: true,
+          options: [{ value: 'EFECTIVO', label: 'Efectivo' }, { value: 'TARJETA', label: 'Tarjeta' }, { value: 'TRANSFERENCIA', label: 'Transferencia' }] })}
+      </div>
+      <div style="margin-top:16px"><button class="btn primario grande" type="submit">Registrar pago</button></div>
+    </form>`;
+  } else {
+    lateral = `<div class="aviso-caja">Pagada con ${esc(venta.metodo_pago?.toLowerCase())} · ${esc(fechaCorta(venta.fecha_pago))}</div>`;
+  }
+
+  contenido(`
+    ${encabezado(`Venta ${venta.folio}`, `${venta.cliente} · ${fechaCorta(venta.fecha)}`, `<a class="btn" href="#ventas">← Volver a ventas</a>`)}
+    <div class="rejilla venta">
+      <div>
+        ${enCaptura ? `<section class="panel">
+          <h3>Agregar producto <small>Si ya está en la venta, se cambia la cantidad</small></h3>
+          <form id="formAgregar" class="linea">
+            <label class="campo" style="flex:3 1 260px"><span>Producto</span><select name="id_producto">
+              <option value="">Elige un producto</option>
+              ${productos.map(p => `<option value="${esc(p.id_producto)}">${esc(`${p.marca} ${p.nombre} · ${p.presentacion} — ${dinero(p.precio)} (hay ${p.existencia})`)}</option>`).join('')}
+            </select></label>
+            <label class="campo" style="flex:1 1 90px"><span>Cantidad</span><input name="cantidad" type="number" step="1" value="1"></label>
+            <button class="btn primario" type="submit">Agregar</button>
+          </form>
+        </section>` : ''}
+        <section class="panel">
+          <h3>Productos <small>${enCaptura ? 'Precios de referencia; se fijan al confirmar' : 'Precios fijados al confirmar'}</small></h3>
+          ${tabla(columnas, detalle, { vacio: 'La venta todavía no tiene productos' })}
+        </section>
+      </div>
+      <aside class="panel resumen">
+        <h3>Resumen</h3>
+        <dl>
+          <dt>Folio</dt><dd>${esc(venta.folio)}</dd>
+          <dt>Cliente</dt><dd>${esc(venta.cliente)}</dd>
+          <dt>Estado</dt><dd>${insignia(venta.estado)}</dd>
+          <dt>Cobro</dt><dd>${esc(venta.cobro)}</dd>
+          <dt>Productos</dt><dd>${detalle.reduce((s, d) => s + Number(d.cantidad), 0)} u.</dd>
+        </dl>
+        <div class="total-grande"><span class="suave">Total</span><strong>${dinero(venta.total)}</strong></div>
+        ${lateral}
+      </aside>
+    </div>`);
+
+  const formAgregar = $('#formAgregar');
+  if (formAgregar) formAgregar.onsubmit = async ev => {
+    ev.preventDefault();
+    try {
+      await api('POST', `/api/ventas/${venta.folio}/productos`, Object.fromEntries(new FormData(formAgregar)));
+      avisar('Producto agregado');
+      recargar();
+    } catch (e) { avisar(e.message, 'error'); }
+  };
+
+  const formPago = $('#formPago');
+  if (formPago) formPago.onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = $('button[type=submit]', formPago);
+    btn.disabled = true;
+    try {
+      await api('POST', `/api/ventas/${venta.folio}/pago`, Object.fromEntries(new FormData(formPago)));
+      avisar('Pago registrado. La venta quedó como pagada.');
+      recargar();
+    } catch (e) { avisar(e.message, 'error'); btn.disabled = false; }
+  };
+
+  acciones.quitar = async ({ id }) => {
+    await api('DELETE', `/api/ventas/${venta.folio}/productos/${id}`);
+    avisar('Producto quitado');
+    recargar();
+  };
+  acciones.confirmar = () => formulario({
+    titulo: `¿Confirmar la venta ${venta.folio}?`,
+    html: `<p>Se cobrarán <strong>${dinero(venta.total)}</strong> por ${detalle.length} producto(s). Después de confirmar ya no se podrán cambiar productos, cantidades ni precios.</p>`,
+    boton: 'Sí, confirmar',
+    enviar: async () => {
+      await api('POST', `/api/ventas/${venta.folio}/confirmar`, {});
+      avisar('Venta confirmada. Ya puedes registrar el pago.');
+      recargar();
+    }
+  });
+};
+
+// pagos
+paginas.pagos = async () => {
+  const r = await api('GET', '/api/pagos');
+  const totalPend = r.pendientes.reduce((s, v) => s + Number(v.total), 0);
+  contenido(`
+    ${encabezado('Pagos', 'Un solo pago por venta, por el importe exacto del total')}
+    <div class="stats">
+      ${stat('Ventas pendientes de cobro', r.pendientes.length, '', 'aviso')}
+      ${stat('Por cobrar', dinero(totalPend), '', 'oro')}
+    </div>
+    <div class="rejilla dos">
+      <section class="panel">
+        <h3>Pendientes de cobro</h3>
+        ${tabla([
+          { t: 'Folio', k: 'folio', cls: 'fuerte' },
+          { t: 'Cliente', k: 'cliente' },
+          { t: 'Total', f: v => dinero(v.total), cls: 'num fuerte' },
+          { t: '', cls: 'num', f: v => boton('Cobrar', 'abrir', { id: v.folio }, 'mini primario') }
+        ], r.pendientes, { vacio: 'No hay ventas pendientes de cobro' })}
+      </section>
+      <section class="panel">
+        <h3>Pagos recientes</h3>
+        ${tabla([
+          { t: 'Folio', k: 'folio', cls: 'fuerte' },
+          { t: 'Cliente', k: 'cliente' },
+          { t: 'Método', f: v => esc((v.metodo_pago || '').toLowerCase()), cls: 'suave' },
+          { t: 'Fecha', f: v => esc(fechaCorta(v.fecha_pago)), cls: 'suave nowrap' },
+          { t: 'Importe', f: v => dinero(v.total), cls: 'num fuerte' }
+        ], r.recientes, { vacio: 'Todavía no hay pagos', fila: v => `class="clic" data-accion="abrir" data-id="${esc(v.folio)}"` })}
+      </section>
+    </div>`);
+  acciones.abrir = ({ id }) => { location.hash = `#venta/${id}`; };
+};
+
+// informes
+paginas.informes = async () => {
+  contenido(`
+    ${encabezado('Consultas e informes', 'Ingresos, productos más vendidos y ventas por periodo')}
+    <section class="panel">
+      <div class="filtros">
+        <label class="campo"><span>Desde</span><input type="date" id="desde" value="${haceDias(6)}"></label>
+        <label class="campo"><span>Hasta</span><input type="date" id="hasta" value="${hoy()}"></label>
+        <div class="campo"><span>Periodos rápidos</span><div class="presets">
+          ${boton('Hoy', 'preset', { d: 0 }, 'mini')}${boton('7 días', 'preset', { d: 6 }, 'mini')}
+          ${boton('30 días', 'preset', { d: 29 }, 'mini')}${boton('Este mes', 'preset', { d: 'mes' }, 'mini')}</div></div>
+      </div>
+    </section>
+    <div id="informe"><div class="cargando">Cargando…</div></div>
+    <section class="panel">
+      <h3>Total de una venta <small>Calculado con la función fn_total_venta</small></h3>
+      <form id="formTotal" class="linea">
+        <label class="campo"><span>Folio</span><input name="folio" type="number" placeholder="Ej. 1"></label>
+        <button class="btn" type="submit">Consultar</button>
+        <div id="resTotal" class="fuerte" style="align-self:center"></div>
+      </form>
+    </section>`);
+
+  const cargar = async () => {
+    const desde = $('#desde').value, hasta = $('#hasta').value;
+    const r = await api('GET', `/api/informes?desde=${encodeURIComponent(desde)}&hasta=${encodeURIComponent(hasta)}`);
+    const unidades = r.masVendidos.reduce((s, x) => s + Number(x.unidades), 0);
+    const pagos = r.dias.reduce((s, x) => s + Number(x.pagos), 0);
+    $('#informe').innerHTML = `
+      <div class="stats" style="margin-top:20px">
+        ${stat('Ingresos del periodo', dinero(r.total), 'fn_ingresos_periodo', 'ok')}
+        ${stat('Pagos registrados', pagos, '', 'oro')}
+        ${stat('Unidades vendidas', unidades, 'Ventas confirmadas y pagadas')}
+      </div>
+      <div class="rejilla dos">
+        <section class="panel">
+          <h3>Ingresos por día</h3>
+          ${barras(r.dias.map(x => ({ ...x, etiqueta: `${fechaCorta(x.dia)} · ${x.pagos} pago(s)` })), 'etiqueta', 'ingresos', dinero)}
+        </section>
+        <section class="panel">
+          <h3>Productos más vendidos</h3>
+          ${barras(r.masVendidos, 'producto', 'unidades', v => `${v} u.`)}
+        </section>
+      </div>
+      <section class="panel" style="margin-top:20px">
+        <h3>Ventas del periodo <small>${r.ventas.length} venta(s)</small></h3>
+        ${tabla([
+          { t: 'Folio', k: 'folio', cls: 'fuerte' },
+          { t: 'Fecha', f: v => esc(fechaCorta(v.fecha)), cls: 'nowrap' },
+          { t: 'Cliente', k: 'cliente' },
+          { t: 'Estado', f: v => insignia(v.estado) },
+          { t: 'Total', f: v => dinero(v.total), cls: 'num fuerte' }
+        ], r.ventas, { vacio: 'No hay ventas en este periodo', fila: v => `class="clic" data-accion="abrir" data-id="${esc(v.folio)}"` })}
+      </section>`;
+  };
+  const actualizar = () => cargar().catch(e => { $('#informe').innerHTML = `<div class="panel vacio error" style="margin-top:20px">${esc(e.message)}</div>`; });
+  $('#desde').addEventListener('change', actualizar);
+  $('#hasta').addEventListener('change', actualizar);
+  await cargar();
+
+  $('#formTotal').onsubmit = async ev => {
+    ev.preventDefault();
+    const folio = new FormData(ev.target).get('folio');
+    if (!folio) return;
+    try {
+      const r = await api('GET', `/api/informes/total-venta/${encodeURIComponent(folio)}`);
+      $('#resTotal').textContent = `Venta ${folio}: ${dinero(r.total)}`;
+    } catch (e) { avisar(e.message, 'error'); }
+  };
+
+  acciones.preset = ({ d }) => {
+    $('#desde').value = d === 'mes' ? inicioMes() : haceDias(Number(d));
+    $('#hasta').value = hoy();
+    actualizar();
+  };
+  acciones.abrir = ({ id }) => { location.hash = `#venta/${id}`; };
+};
+
+navegar();
+</script>
+</body>
+</html>
